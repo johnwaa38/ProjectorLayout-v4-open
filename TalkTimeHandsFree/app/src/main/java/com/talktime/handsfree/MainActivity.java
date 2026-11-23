@@ -212,7 +212,13 @@ public final class MainActivity extends Activity {
         shiftStatus.setText(active==0?"Not clocked in":"ON THE CLOCK: "+Instant.ofEpochMilli(active).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("EEE h:mm a",Locale.US)));
         records.removeAllViews();
         JSONArray a;
-        try{a=new JSONArray(TimeStore.allEntries(this));}catch(Exception ex){a=new JSONArray();}
+        try{a=new JSONArray(TimeStore.allEntries(this));}catch(Exception ex){
+            records.removeAllViews();
+            TextView warning=new TextView(this);
+            warning.setText("STORAGE WARNING: Could not read saved shifts. Do NOT clear app data or uninstall. "+ex.getMessage());
+            warning.setTextColor(Color.RED);warning.setTextSize(17);records.addView(warning);
+            return;
+        }
         if(a.length()==0){TextView none=new TextView(this);none.setText("No saved shifts yet.");none.setTextColor(muted);none.setPadding(dp(3),dp(12),dp(3),dp(12));records.addView(none);}
         for(int i=a.length()-1;i>=0;i--){
             JSONObject e=a.optJSONObject(i);if(e==null)continue;
