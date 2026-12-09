@@ -1,0 +1,8 @@
+<Window x:Class="ProjectorTarget.TargetWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Projector calibration target" Width="1000" Height="700" Background="Black" KeyDown="OnKeyDown" Loaded="OnLoaded">
+<Grid x:Name="Root" Background="Black">
+  <Canvas x:Name="TargetCanvas" SizeChanged="OnCanvasResized" ClipToBounds="True"/>
+  <Border VerticalAlignment="Top" HorizontalAlignment="Left" Background="#CC111111" Padding="10" Margin="12">
+    <TextBlock Foreground="White" FontSize="15" Text="F11: fullscreen | S: switch display | Esc: window | 1-8: select marker | arrows: move | Shift: 10 px"/>
+  </Border>
+</Grid>
+</Window>
